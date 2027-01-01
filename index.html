@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com https://*.trycloudflare.com"
+  />
+  <title>Double Take · Projector</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 10%, #5b4fd0, #1a1440 70%) fixed;
+      color: #fff;
+      font: 20px/1.5 system-ui, sans-serif;
+      text-align: center;
+    }
+    main {
+      width: 100%;
+      max-width: 520px;
+    }
+    svg {
+      width: 84px;
+    }
+    h1 {
+      margin: 8px 0 20px;
+      font-size: 40px;
+      line-height: 1.15;
+    }
+    p {
+      margin: 0 0 20px;
+    }
+    input,
+    button {
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 14px;
+      font: inherit;
+      font-size: 24px;
+    }
+    input {
+      margin-bottom: 12px;
+      background: #fff;
+      color: #24194d;
+      letter-spacing: 0.15em;
+      text-align: center;
+    }
+    button {
+      background: #dbff60;
+      color: #24194d;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.quiet {
+      margin-top: 12px;
+      background: none;
+      color: #d9d3ff;
+      font-size: 16px;
+      font-weight: 400;
+      text-decoration: underline;
+    }
+    :focus-visible {
+      outline: 3px solid #ffc0d1;
+      outline-offset: 3px;
+    }
+    kbd {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ffffff2e;
+      font: inherit;
+    }
+  </style>
+  <main>
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="4" y="7" width="23" height="29" rx="6" transform="rotate(-16 15 21)" fill="#7964d7" />
+      <rect x="12" y="4" width="24" height="30" rx="6" transform="rotate(10 24 19)" fill="#c6bcff" />
+      <path fill="#24194d" d="M23 26Q11 14 20 13Q23 13 24 16Q29 11 31 17Q32 21 23 26" />
+    </svg>
+    <h1>Double Take</h1>
+    <p id="status" role="status">Einen Moment …</p>
+    <form id="form" hidden>
+      <input id="pin" aria-label="PIN" placeholder="PIN" autocomplete="off" autocapitalize="off" spellcheck="false" required />
+      <button>Verbinden</button>
+    </form>
+    <button id="go" type="button" hidden>Zum Spiel</button>
+    <button id="retry" type="button" hidden>Jetzt prüfen</button>
+    <button id="forget" class="quiet" type="button" hidden>Andere PIN eingeben</button>
+  </main>
+  <script src="tv.js"></script>
+</html>
